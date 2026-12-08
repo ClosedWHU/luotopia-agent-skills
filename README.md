@@ -1,5 +1,7 @@
 # Luotopia Agent Skills
 
+Release: `0.1.0-alpha.5`, aligned with the Luotopia CLI and Agent adapter release line.
+
 Public, user-facing skills for agents connected to Luotopia read-only tools.
 
 This repository intentionally contains only usage guidance. Luotopia development
