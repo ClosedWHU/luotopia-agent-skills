@@ -1,0 +1,7 @@
+*.html
+!scripts/view.html
+*.json
+!tests/demo.json
+!tests/prefs.json
+node_modules/
+.DS_Store

@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>珞珈选课 · Luotopia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light;
+      --blue: #005bac;
+      --ink: #142d48;
+      --muted: #526780;
+      --glass: #ffffffab;
+      --line: #7d9ab130;
+      --soft: #e6f3ff;
+      --wash: #eff6ff;
+      --bg: #bfdeff;
+      --mint: #c0f3ee;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font:
+        14px/1.55 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 0, var(--bg), transparent 60%),
+        radial-gradient(ellipse at 92% 0, var(--mint), transparent 50%),
+        var(--wash);
+      background-attachment: fixed;
+    }
+    main {
+      margin: auto;
+      max-width: 1530px;
+      padding: 24px 3vw;
+    }
+    header,
+    .bar,
+    nav,
+    .inline {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    header,
+    .bar {
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 750;
+      color: var(--blue);
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+    svg {
+      width: 36px;
+      height: 36px;
+    }
+    h1 {
+      font-size: 30px;
+      margin: 20px 0 2px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0;
+    }
+    p {
+      margin: 6px 0;
+    }
+    small,
+    .muted,
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 8px 13px;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:hover {
+      box-shadow: 0 0 0 2px var(--blue) inset;
+    }
+    .primary,
+    nav .on {
+      background: var(--blue);
+      color: var(--wash);
+    }
+    section,
+    aside,
+    dialog {
+      min-width: 0;
+      background: var(--glass);
+      border: 1px solid #ffffff65;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px #2245660c;
+      padding: 18px;
+      backdrop-filter: blur(20px);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 345px;
+      gap: 18px;
+      margin: 22px 0 14px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: 38px repeat(7, minmax(86px, 1fr));
+      grid-template-rows: 36px repeat(13, 44px);
+      gap: 3px;
+      min-width: 690px;
+      margin-top: 12px;
+      position: relative;
+    }
+    .axis {
+      text-align: center;
+      color: var(--muted);
+      align-content: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .cell {
+      background: var(--glass);
+      border-radius: 6px;
+      border: 0;
+      padding: 0;
+      color: var(--blue);
+    }
+    .busy {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--line),
+        var(--line) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+    .slot {
+      z-index: 1;
+      text-align: left;
+      overflow: hidden;
+      padding: 5px 7px;
+      line-height: 1.35;
+      border: 0;
+      border-left: 3px solid var(--tone);
+      border-radius: 9px;
+      font-size: 13px;
+      align-self: stretch;
+      background: color-mix(in srgb, var(--tone) 17%, var(--wash));
+      overflow-wrap: anywhere;
+    }
+    .slot small {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    nav {
+      gap: 3px;
+      padding: 4px;
+      background: var(--line);
+      border-radius: 15px;
+    }
+    nav button {
+      flex: 1;
+      font-size: 13px;
+      padding: 6px 0;
+      border: 0;
+      background: transparent;
+    }
+    #search {
+      width: 100%;
+      margin: 13px 0;
+    }
+    #list {
+      overflow: auto;
+      max-height: 562px;
+      padding: 0 3px;
+    }
+    .entry {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      margin-bottom: 8px;
+      padding: 12px;
+      background: var(--glass);
+      overflow-wrap: anywhere;
+    }
+    .entry small {
+      display: block;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--blue);
+      background: var(--soft);
+      border-radius: 7px;
+      padding: 3px 6px;
+    }
+    #stats {
+      color: var(--blue);
+      font-weight: 650;
+    }
+    dialog {
+      width: min(480px, 96vw);
+      color: inherit;
+      background: var(--wash);
+      padding: 24px;
+      overflow-wrap: anywhere;
+    }
+    dialog::backdrop {
+      background: #001f3350;
+      backdrop-filter: blur(5px);
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    label input:not([type="checkbox"]) {
+      width: 100%;
+      display: block;
+    }
+    #content {
+      margin: 18px 0;
+    }
+    #content button {
+      margin-top: 10px;
+    }
+    #note {
+      min-height: 20px;
+      color: var(--blue);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --ink: #e1edff;
+        --blue: #99d0ff;
+        --glass: #20344dbb;
+        --wash: #112239;
+        --soft: #003660;
+        --bg: #153e67;
+        --mint: #104451;
+        --muted: #bfcfe1;
+      }
+    }
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      section,
+      aside {
+        padding: 12px;
+      }
+      main {
+        padding: 14px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+      .brand {
+        font-size: 16px;
+      }
+      button {
+        padding: 7px 9px;
+      }
+    }
+    @media print {
+      header,
+      aside,
+      footer,
+      #note,
+      .hint {
+        display: none;
+      }
+      .layout {
+        display: block;
+      }
+      section {
+        padding: 0;
+      }
+      #grid {
+        grid-template-rows: 30px repeat(13, 44px);
+      }
+      body {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="inline brand">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="13" fill="#005bac" />
+          <path d="M8 16l12-7 12 7-12 7z" fill="#fff" />
+          <path
+            d="M9 22l11 6 11-6M9 27l11 6 11-6"
+            stroke="#99d0ff"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          /></svg
+        >Luotopia <span class="muted"> / 选课规划</span>
+      </div>
+      <div class="inline">
+        <button id="prefs">排课偏好</button
+        ><button id="save" class="primary">保存副本 ↓</button>
+      </div>
+    </header>
+    <div class="bar">
+      <div>
+        <h1 id="title"></h1>
+        <div class="muted" id="major"></div>
+      </div>
+      <div id="stats"></div>
+    </div>
+    <div class="layout">
+      <section>
+        <div class="bar">
+          <h2>我的课表</h2>
+          <div class="inline">
+            <select id="week" aria-label="教学周"></select
+            ><button id="undo">撤销</button
+            ><button class="primary" id="auto">智能重排</button>
+          </div>
+        </div>
+        <div class="scroll"><div id="grid"></div></div>
+        <p class="muted hint">
+          点击空格保留时段，再次点击取消。◆
+          表示教务已排课程。点击课程查看全部上课时间。
+        </p>
+        <div id="note" role="status"></div>
+      </section>
+      <aside>
+        <nav id="tabs"></nav>
+        <input
+          id="search"
+          type="search"
+          placeholder="搜课程、教师、课程号或院系"
+          aria-label="搜索"
+        />
+        <div class="bar"><b id="count"></b><small id="sub"></small></div>
+        <p></p>
+        <div id="list"></div>
+      </aside>
+    </div>
+    <footer>
+      仅供规划 ·
+      不会提交选课。通过记录按课名与学分匹配，请核对同名课、替代课、先修要求和选课资格。文件包含个人修读信息，请妥善保存。
+    </footer>
+  </main>
+  <dialog id="modal">
+    <div class="bar">
+      <h2 id="heading"></h2>
+      <button id="close">关闭</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script id="payload" type="application/json">
+    /*DATA*/
+  </script>
+  <script>
+    /*ENGINE*/
+    const $ = (id) => document.getElementById(id);
+    const { data, p, initial } = JSON.parse($("payload").textContent);
+    let chosen = initial.map((id) => data.classes[id]),
+      tab = 0,
+      limit = 40;
+    const historyStack = [],
+      days = "一二三四五六日",
+      tones = [
+        "#2581dd",
+        "#009b89",
+        "#9361db",
+        "#df8037",
+        "#d25385",
+        "#4c9b42",
+        "#4e61dc",
+      ];
+    const make = (tag, text = "", cls = "") => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      el.className = cls;
+      return el;
+    };
+    function button(text, fn, cls = "") {
+      const el = make("button", text, cls);
+      el.onclick = fn;
+      return el;
+    }
+    function change(fn, msg = "已调整 · 请保存副本以保留更改") {
+      historyStack.push([chosen, structuredClone(p)]);
+      fn();
+      render();
+      $("note").textContent = msg;
+    }
+    function popup(title, ...els) {
+      $("heading").textContent = title;
+      $("content").replaceChildren(...els);
+      if (!$("modal").open) $("modal").showModal();
+    }
+    const closeModal = () => $("modal").close();
+    $("close").onclick = closeModal;
+    $("title").textContent = data.label;
+    $("major").textContent = data.major;
+    $("week").add(new Option("全部周次", "0"));
+    const last = data.classes.reduce(
+      (n, c) => Math.max(n, ...c.slots.map((s) => s.weeks.at(-1) || 0)),
+      18,
+    );
+    for (let i = 1; i <= last; i++)
+      $("week").add(new Option("第 " + i + " 周", i));
+    $("week").onchange = grid;
+    function range(ws) {
+      if (ws.length > 2 && ws.every((x, i) => x === ws[0] + 2 * i))
+        return ws[0] + "–" + ws.at(-1) + (ws[0] % 2 ? " 单周" : " 双周");
+      const result = [];
+      for (let i = 0; i < ws.length; i++) {
+        const first = ws[i];
+        while (ws[i + 1] === ws[i] + 1) i++;
+        result.push(first === ws[i] ? first : first + "–" + ws[i]);
+      }
+      return result.join(",") + "周";
+    }
+    const time = (s) =>
+      "周" + days[s.day - 1] + " " + s.start + "–" + s.end + "节";
+    function grid() {
+      const w = +$("week").value,
+        g = $("grid");
+      g.replaceChildren(
+        make("div", "节", "axis"),
+        ...[...days].map((d) => make("div", "周" + d, "axis")),
+      );
+      for (let i = 1; i <= 13; i++) {
+        g.append(make("div", i, "axis"));
+        for (let day = 1; day <= 7; day++) {
+          const b = { day, start: i, end: i, ...(w ? { weeks: [w] } : {}) };
+          const idx = p.block.findIndex((x) => hits(b, x));
+          const el = button(
+            "",
+            () =>
+              change(() => {
+                if (idx >= 0) p.block.splice(idx, 1);
+                else p.block.push(b);
+              }),
+            idx >= 0 ? "cell busy" : "cell",
+          );
+          el.title =
+            idx >= 0
+              ? "取消保留 " +
+                time(p.block[idx]) +
+                " " +
+                (p.block[idx].weeks ? range(p.block[idx].weeks) : "每周")
+              : "保留 " + time(b);
+          el.setAttribute("aria-label", el.title);
+          el.style.gridArea = i + 1 + " / " + (day + 1);
+          g.append(el);
+        }
+      }
+      const shown = chosen.flatMap((c) =>
+        c.slots.filter((s) => !w || s.weeks.includes(w)).map((s) => ({ c, s })),
+      );
+      for (const pair of shown) {
+        const { c, s } = pair;
+        const peers = shown.filter(
+          (x) => x.s.day === s.day && x.s.start <= s.end && s.start <= x.s.end,
+        );
+        const el = button(
+          (c.fixed ? "◆ " : "") + c.name,
+          () => detail(c),
+          "slot",
+        );
+        el.append(
+          make("small", [c.teacher, s.room].filter(Boolean).join(" · ")),
+          make("small", range(s.weeks)),
+        );
+        el.title = [c.name, c.teacher, s.room, time(s), range(s.weeks)].join(
+          " ",
+        );
+        el.style.gridArea =
+          s.start + 1 + " / " + (s.day + 1) + " / " + (s.end + 2);
+        el.style.setProperty("--tone", tones[chosen.indexOf(c) % tones.length]);
+        el.style.width = 100 / peers.length + "%";
+        el.style.marginLeft = (100 * peers.indexOf(pair)) / peers.length + "%";
+        g.append(el);
+      }
+    }
+    function browse(q) {
+      tab = 2;
+      $("search").value = q;
+      limit = 40;
+      list();
+      $("search").scrollIntoView({ block: "nearest" });
+    }
+    function detail(c) {
+      const selected = chosen.includes(c),
+        old = chosen.find((x) => same(c, x));
+      const rest = chosen.filter((x) => x !== old || x.fixed);
+      const why = reason(c, rest, p);
+      const els = [
+        make(
+          "p",
+          [c.teacher, c.department, (c.credit ?? "待核") + " 学分", c.section]
+            .filter(Boolean)
+            .join(" · "),
+          "muted",
+        ),
+        ...c.slots.map((s) =>
+          make("p", [time(s), range(s.weeks), s.room].join(" · ")),
+        ),
+      ];
+      if (c.fixed) els.push(make("b", "教务已排 · 锁定"));
+      else if (selected)
+        els.push(
+          button("移出课表", () => {
+            change(() => (chosen = rest));
+            closeModal();
+          }),
+        );
+      else if (why) els.push(make("b", why));
+      else
+        els.push(
+          button(
+            old ? "替换当前教学班" : "加入课表",
+            () => {
+              change(() => (chosen = [...rest, c]));
+              closeModal();
+            },
+            "primary",
+          ),
+        );
+      els.push(
+        button("查看同名教学班", () => {
+          closeModal();
+          browse(c.name);
+        }),
+      );
+      popup(c.name, ...els);
+    }
+    function list() {
+      $("tabs").replaceChildren(
+        ...["本学期", "培养方案", "全校", "已通过"].map((name, i) =>
+          button(
+            name,
+            () => {
+              tab = i;
+              limit = 40;
+              $("search").value = "";
+              list();
+            },
+            i === tab ? "on" : "",
+          ),
+        ),
+      );
+      const q = norm($("search").value);
+      const pool = [
+        data.items.filter((i) => i.due),
+        data.items,
+        data.classes.filter((c) => !c.fixed),
+        data.passed,
+      ][tab];
+      const rows = q
+        ? pool.filter((c) =>
+            [c.name, c.teacher, c.code, c.department, c.section].some((t) =>
+              norm(t).includes(q),
+            ),
+          )
+        : pool;
+      $("count").textContent = rows.length + " 项";
+      $("sub").textContent = [
+        "按建议学期",
+        "点击查看原注",
+        "点击查看教学班",
+        "不显示分数",
+      ][tab];
+      const box = $("list");
+      box.replaceChildren();
+      for (const c of rows.slice(0, limit)) {
+        const inPlan = chosen.find((x) => same(x, c));
+        let info = "",
+          action;
+        if (tab < 2) {
+          const status = c.done
+            ? "已通过"
+            : inPlan
+              ? "已安排"
+              : c.review
+                ? "待核对"
+                : c.required
+                  ? "待安排"
+                  : "可选";
+          info = [
+            c.type,
+            c.credit + " 学分",
+            status,
+            tab ? "建议 " + (c.semesters.join("/") || "未指定") : null,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          action = () =>
+            popup(
+              c.name,
+              make("p", info),
+              make("p", c.code),
+              make("p", c.notes || "暂无备注"),
+              button(
+                "查找教学班",
+                () => {
+                  closeModal();
+                  browse(c.code || c.name);
+                },
+                "primary",
+              ),
+            );
+        } else if (tab === 2) {
+          info = [
+            c.teacher,
+            c.credit + " 学分",
+            c.slots.map(time).join("、"),
+            chosen.includes(c)
+              ? "已安排"
+              : reason(
+                  c,
+                  chosen.filter((x) => x.fixed || !same(x, c)),
+                  p,
+                ) || (inPlan ? "可换班" : "可加入"),
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          action = () => detail(c);
+        } else info = c.credit + " 学分";
+        const row = action
+          ? button(c.name, action, "entry")
+          : make("div", c.name, "entry");
+        row.append(make("small", info));
+        box.append(row);
+      }
+      if (!rows.length)
+        box.append(make("p", "暂无匹配项，请核对名称或课程号。", "muted"));
+      if (rows.length > limit)
+        box.append(
+          button("显示更多", () => {
+            limit += 40;
+            list();
+          }),
+        );
+    }
+    $("search").oninput = () => {
+      limit = 40;
+      list();
+    };
+    function render() {
+      $("stats").textContent =
+        chosen.length +
+        " 门 · " +
+        credits(chosen) +
+        " / " +
+        p.max +
+        " 学分" +
+        (chosen.some((c) => c.credit == null) ? "（另有学分待核）" : "");
+      $("undo").disabled = !historyStack.length;
+      grid();
+      list();
+    }
+    $("undo").onclick = () => {
+      const [rows, old] = historyStack.pop();
+      chosen = rows;
+      Object.assign(p, old);
+      render();
+      $("note").textContent = "已撤销";
+    };
+    function replan() {
+      chosen = plan(data, p);
+    }
+    $("auto").onclick = () =>
+      change(replan, "已按必修和想修课程重排，手动选课可用撤销恢复。");
+    $("prefs").onclick = () => {
+      const fields = {};
+      function field(k, label, type) {
+        const el = make("label", label + " "),
+          input = make("input");
+        input.type = type;
+        if (type === "checkbox") input.checked = p[k];
+        else input.value = Array.isArray(p[k]) ? p[k].join("，") : p[k];
+        el.append(input);
+        fields[k] = input;
+        return el;
+      }
+      const blocks = make("div");
+      const keep = [...p.block];
+      for (const b of p.block) {
+        const chip = button(
+          "× " + time(b) + " " + (b.weeks ? range(b.weeks) : "每周"),
+          () => {
+            keep.splice(keep.indexOf(b), 1);
+            chip.remove();
+          },
+        );
+        blocks.append(chip);
+      }
+      popup(
+        "排课偏好",
+        field("max", "学分上限", "number"),
+        field("want", "想修课程名或课程号，用逗号分隔", "text"),
+        field("exclude", "排除课程", "text"),
+        field("teachers", "偏好教师", "text"),
+        field("early", "尽量避开第 1–2 节", "checkbox"),
+        field("late", "尽量避开第 11–13 节", "checkbox"),
+        field("weekend", "尽量空出周末", "checkbox"),
+        blocks,
+        make("p", "重排仅保留教务课程，手动选课请加入想修列表。", "muted"),
+        button(
+          "应用并重排",
+          () => {
+            if (!(Number(fields.max.value) > 0)) return fields.max.focus();
+            change(() => {
+              p.max = Number(fields.max.value);
+              p.block = keep;
+              for (const k of ["want", "exclude", "teachers"])
+                p[k] = fields[k].value
+                  .split(/[,，]/)
+                  .map((s) => s.trim())
+                  .filter(Boolean);
+              for (const k of ["early", "late", "weekend"])
+                p[k] = fields[k].checked;
+              replan();
+            });
+            closeModal();
+          },
+          "primary",
+        ),
+      );
+    };
+    $("save").onclick = () => {
+      const copy = document.documentElement.cloneNode(true);
+      copy.querySelector("#payload").textContent = JSON.stringify({
+        data,
+        p,
+        initial: chosen.map((c) => c.id),
+      }).replaceAll("<", "\\u003c");
+      for (const id of ["grid", "list", "week", "tabs", "content", "note"])
+        copy.querySelector("#" + id).replaceChildren();
+      const url = URL.createObjectURL(
+        new Blob(["<!doctype html>" + copy.outerHTML], { type: "text/html" }),
+      );
+      const link = make("a");
+      link.href = url;
+      link.download = "珞珈选课.html";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    };
+    render();
+  </script>
+</html>
