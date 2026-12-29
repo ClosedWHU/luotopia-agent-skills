@@ -1,0 +1,379 @@
+{
+  "program": {
+    "cohort_year": 2025,
+    "major_name": "计算机科学与技术（演示）"
+  },
+  "items": [
+    {
+      "course_name_raw": "大学英语",
+      "course_code": "E100",
+      "credits": 2,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "数据结构",
+      "course_code": "C201",
+      "credits": 4,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "离散数学",
+      "course_code": "M203",
+      "credits": 3,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "概率论",
+      "course_code": "M204",
+      "credits": 3,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "大学物理",
+      "course_code": "P202",
+      "credits": 3,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "物理实验",
+      "course_code": "P211",
+      "credits": 1,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "羽毛球",
+      "course_code": "S201",
+      "credits": 1,
+      "requirement": "elective",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "中国建筑史",
+      "course_code": "A207",
+      "credits": 2,
+      "requirement": "elective",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "摄影基础",
+      "course_code": "A209",
+      "credits": 2,
+      "requirement": "elective",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "电影赏析",
+      "course_code": "A210",
+      "credits": 2,
+      "requirement": "elective",
+      "recommended_semesters": [
+        3
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "高等数学",
+      "course_code": "M101",
+      "credits": 5,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        1
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    },
+    {
+      "course_name_raw": "算法设计",
+      "course_code": "C302",
+      "credits": 3,
+      "requirement": "compulsory",
+      "recommended_semesters": [
+        4
+      ],
+      "notes": "示例课程 · 请结合个人培养方案核对。"
+    }
+  ],
+  "master": [
+    {
+      "name": "大学英语",
+      "code": "E100",
+      "credits": 2,
+      "teacher_name": "徐老师",
+      "day_of_week": 1,
+      "start_section": 1,
+      "end_section": 2,
+      "weeks": "1-16",
+      "room": "外语楼 201",
+      "teaching_class_id": "E100-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "数据结构",
+      "code": "C201",
+      "credits": 4,
+      "teacher_name": "陈老师",
+      "day_of_week": 1,
+      "start_section": 3,
+      "end_section": 4,
+      "weeks": "1-16",
+      "room": "教三 302",
+      "teaching_class_id": "C201-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "数据结构",
+      "code": "C201",
+      "credits": 4,
+      "teacher_name": "陈老师",
+      "day_of_week": 4,
+      "start_section": 6,
+      "end_section": 7,
+      "weeks": "1-16",
+      "room": "教三 302",
+      "teaching_class_id": "C201-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "数据结构",
+      "code": "C201",
+      "credits": 4,
+      "teacher_name": "余老师",
+      "day_of_week": 5,
+      "start_section": 3,
+      "end_section": 4,
+      "weeks": "1-16",
+      "room": "教三 105",
+      "teaching_class_id": "C201-02",
+      "department": "示例学院"
+    },
+    {
+      "name": "数据结构",
+      "code": "C201",
+      "credits": 4,
+      "teacher_name": "余老师",
+      "day_of_week": 2,
+      "start_section": 1,
+      "end_section": 2,
+      "weeks": "1-16",
+      "room": "教三 105",
+      "teaching_class_id": "C201-02",
+      "department": "示例学院"
+    },
+    {
+      "name": "离散数学",
+      "code": "M203",
+      "credits": 3,
+      "teacher_name": "李老师",
+      "day_of_week": 2,
+      "start_section": 3,
+      "end_section": 5,
+      "weeks": "1-16",
+      "room": "教五 204",
+      "teaching_class_id": "M203-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "概率论",
+      "code": "M204",
+      "credits": 3,
+      "teacher_name": "刘老师",
+      "day_of_week": 3,
+      "start_section": 1,
+      "end_section": 2,
+      "weeks": "1-16",
+      "room": "教四 403",
+      "teaching_class_id": "M204-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "概率论",
+      "code": "M204",
+      "credits": 3,
+      "teacher_name": "刘老师",
+      "day_of_week": 5,
+      "start_section": 6,
+      "end_section": 7,
+      "weeks": "1-8",
+      "room": "教四 403",
+      "teaching_class_id": "M204-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "大学物理",
+      "code": "P202",
+      "credits": 3,
+      "teacher_name": "沈老师",
+      "day_of_week": 1,
+      "start_section": 6,
+      "end_section": 8,
+      "weeks": "1-16",
+      "room": "理学楼 103",
+      "teaching_class_id": "P202-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "物理实验",
+      "code": "P211",
+      "credits": 1,
+      "teacher_name": "陆老师",
+      "day_of_week": 3,
+      "start_section": 7,
+      "end_section": 9,
+      "weeks": "1-16(单)",
+      "room": "实验楼 305",
+      "teaching_class_id": "P211-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "羽毛球",
+      "code": "S201",
+      "credits": 1,
+      "teacher_name": "吴老师",
+      "day_of_week": 4,
+      "start_section": 3,
+      "end_section": 4,
+      "weeks": "1-16",
+      "room": "体育馆",
+      "teaching_class_id": "S201-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "中国建筑史",
+      "code": "A207",
+      "credits": 2,
+      "teacher_name": "苏老师",
+      "day_of_week": 2,
+      "start_section": 11,
+      "end_section": 12,
+      "weeks": "1-16",
+      "room": "教五 102",
+      "teaching_class_id": "A207-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "摄影基础",
+      "code": "A209",
+      "credits": 2,
+      "teacher_name": "何老师",
+      "day_of_week": 1,
+      "start_section": 3,
+      "end_section": 4,
+      "weeks": "1-12",
+      "room": "教一 102",
+      "teaching_class_id": "A209-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "电影赏析",
+      "code": "A210",
+      "credits": 2,
+      "teacher_name": "周老师",
+      "day_of_week": 3,
+      "start_section": 7,
+      "end_section": 8,
+      "weeks": "1-16(双)",
+      "room": "教二 105",
+      "teaching_class_id": "A210-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "高等数学",
+      "code": "M101",
+      "credits": 5,
+      "teacher_name": "杨老师",
+      "day_of_week": 2,
+      "start_section": 6,
+      "end_section": 8,
+      "weeks": "1-16",
+      "room": "教三 201",
+      "teaching_class_id": "M101-01",
+      "department": "示例学院"
+    },
+    {
+      "name": "算法设计",
+      "code": "C302",
+      "credits": 3,
+      "teacher_name": "秦老师",
+      "day_of_week": 4,
+      "start_section": 8,
+      "end_section": 9,
+      "weeks": "1-16",
+      "room": "教一 207",
+      "teaching_class_id": "C302-01",
+      "department": "示例学院"
+    }
+  ],
+  "courses": [
+    {
+      "title": "大学英语",
+      "courseId": "E100-01",
+      "weekday": 1,
+      "classFrom": 1,
+      "classTo": 2,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "location": "外语楼 201",
+      "instructor": "徐老师"
+    }
+  ],
+  "scores": [
+    {
+      "name": "高等数学",
+      "credit": 5,
+      "score": 83
+    },
+    {
+      "name": "大学物理",
+      "credit": 3,
+      "score": 52
+    }
+  ]
+}

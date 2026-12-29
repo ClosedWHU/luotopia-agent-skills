@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>珞珈选课 · Luotopia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light;
+      --primary: #005bac;
+      --on: #fff;
+      --surface: #fff;
+      --canvas: #f2f5fa;
+      --ink: #191c20;
+      --second: #515965;
+      --line: #dfe3eb;
+      --fill: #f2f5fa;
+      --hover: #e8eef6;
+      --active: #d6e8ff;
+      --activeText: #003661;
+      --alert: #ac3629;
+      --outline: #bcc5d1;
+      --c0: #0087d5;
+      --c1: #00857e;
+      --c2: #866fbe;
+      --c3: #d35e31;
+      --c4: #c9599d;
+      --c5: #028950;
+      --c6: #5373cc;
+      --c7: #c48300;
+      --c8: #a065b8;
+      --c9: #cb3f4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --primary: #a4c9ff;
+        --on: #00315f;
+        --surface: #1a1d22;
+        --canvas: #111418;
+        --ink: #e3e5eb;
+        --second: #bfc6d2;
+        --line: #353942;
+        --fill: #23272e;
+        --hover: #2d333c;
+        --active: #164575;
+        --activeText: #d9e9ff;
+        --alert: #ffb4ab;
+        --outline: #5a6271;
+        --c0: #8dc6ff;
+        --c1: #6dc5bd;
+        --c2: #c5b1f4;
+        --c3: #ffad90;
+        --c4: #ffa6d6;
+        --c5: #73c792;
+        --c6: #9cb4ff;
+        --c7: #ffc87b;
+        --c8: #dda8f0;
+        --c9: #ff9193;
+      }
+    }
+    body {
+      margin: 0;
+      font:
+        14px/1.45 Roboto,
+        "Noto Sans CJK SC",
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    button,
+    select,
+    input {
+      background: none;
+      color: inherit;
+      border: 0;
+      font: inherit;
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button,
+    .row,
+    header,
+    nav,
+    .search,
+    .actions,
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button {
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    button:hover {
+      background: var(--hover);
+    }
+    button:disabled {
+      opacity: 0.36;
+      pointer-events: none;
+    }
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .primary {
+      background: var(--primary);
+      color: var(--on);
+    }
+    .primary:hover {
+      background: color-mix(in srgb, var(--primary), var(--ink) 14%);
+    }
+    .tonal {
+      color: var(--activeText);
+      background: var(--active);
+    }
+    .tonal:hover {
+      background: color-mix(in srgb, var(--active), var(--primary) 15%);
+    }
+    .icon {
+      width: 40px;
+      padding: 0;
+      color: var(--second);
+      flex: none;
+    }
+    .muted,
+    small {
+      color: var(--second);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    main {
+      margin: auto;
+      max-width: 2048px;
+      padding: 0 20px 16px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      min-height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      gap: 12px;
+    }
+    .brand svg {
+      width: 31px;
+      height: 31px;
+      color: var(--primary);
+    }
+    #major {
+      border-left: 1px solid var(--outline);
+      padding-left: 16px;
+      line-height: 20px;
+    }
+    .actions {
+      margin-left: auto;
+    }
+    .layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(352px, 30vw, 484px);
+      gap: 20px;
+    }
+    section,
+    aside {
+      border-radius: 16px;
+      background: var(--surface);
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    section {
+      padding: 0 12px;
+    }
+    .bar {
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 0 8px;
+    }
+    #title {
+      font-size: 18px;
+      letter-spacing: 0.1px;
+    }
+    .switch {
+      gap: 0;
+    }
+    #week {
+      font-weight: 500;
+      text-align: center;
+      padding: 6px 4px;
+    }
+    .scroll {
+      flex: 1;
+      overflow: auto;
+      min-height: 0;
+    }
+    #grid {
+      display: grid;
+      height: 100%;
+      min-height: 532px;
+      grid-template-columns: minmax(48px, 0.63fr) repeat(7, minmax(0, 1fr));
+      grid-template-rows: 36px repeat(13, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .axis,
+    .cell {
+      background: var(--fill);
+      border-radius: 6px;
+      min-height: 0;
+      padding: 0;
+    }
+    .axis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      color: var(--second);
+      font-size: 13px;
+    }
+    .axis:nth-child(-n + 8) {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .axis:nth-child(7),
+    .axis:nth-child(8) {
+      color: var(--primary);
+    }
+    .clock {
+      font:
+        11px/1.1 Roboto,
+        system-ui,
+        sans-serif;
+      flex-direction: column;
+      gap: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .clock span {
+      width: 14px;
+      height: 1px;
+      background: var(--outline);
+    }
+    .cell:hover {
+      background: var(--active);
+      color: var(--primary);
+    }
+    .cell:hover:after {
+      content: "+";
+      font-size: 20px;
+    }
+    .busy {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--line),
+        var(--line) 2px,
+        var(--fill) 2px,
+        var(--fill) 6px
+      );
+    }
+    .busy:hover:after {
+      content: "−";
+    }
+    .slot {
+      position: relative;
+      z-index: 1;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 0;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--tone) 17%, var(--fill));
+      border: 1px solid var(--tone);
+      padding: 3px;
+      overflow: hidden;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      font-size: clamp(13px, 1.08vw, 16px);
+      font-weight: 600;
+    }
+    .slot small {
+      color: inherit;
+      font-size: 12px;
+      line-height: 1.3;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot b {
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .slot svg {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      width: 13px;
+      height: 13px;
+    }
+    .slot:hover,
+    .slot.focus {
+      background: color-mix(in srgb, var(--tone) 30%, var(--fill));
+      box-shadow: inset 0 0 0 1px var(--tone);
+    }
+    .slot.preview {
+      border: 2px dashed var(--tone);
+      color: var(--ink);
+      background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+    }
+    .slot.single small,
+    .slot.slim small,
+    .slot.slim svg {
+      display: none;
+    }
+    .stats {
+      min-height: 56px;
+      gap: 12px;
+      padding: 0 8px;
+    }
+    #stats {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    meter {
+      width: 96px;
+      height: 12px;
+      appearance: none;
+      background: transparent;
+    }
+    meter::-webkit-meter-bar {
+      border: 0;
+      border-radius: 4px;
+      background: var(--line);
+      height: 6px;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    .stats .muted {
+      margin-left: auto;
+      font-size: 12px;
+    }
+    #catalog {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
+    nav {
+      border-bottom: 1px solid var(--line);
+      gap: 0;
+      padding: 0 12px;
+    }
+    nav button {
+      flex: 1;
+      border-radius: 0;
+      height: 56px;
+      padding: 0;
+      position: relative;
+      color: var(--second);
+      font-size: 15px;
+    }
+    nav .on {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    nav .on:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 60%;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--primary);
+    }
+    .search {
+      margin: 16px 16px 12px;
+      padding: 0 16px;
+      min-height: 48px;
+      border-radius: 24px;
+      background: var(--fill);
+      gap: 12px;
+      color: var(--second);
+    }
+    .search:focus-within {
+      outline: 2px solid var(--primary);
+    }
+    #search {
+      outline: none;
+      width: 100%;
+      color: var(--ink);
+    }
+    input::placeholder {
+      color: var(--second);
+    }
+    #filter {
+      display: flex;
+      gap: 8px;
+      margin: 0 16px 12px;
+    }
+    #filter button {
+      font-size: 13px;
+      min-height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      color: var(--second);
+    }
+    #filter .on {
+      background: var(--active);
+      border-color: transparent;
+      color: var(--activeText);
+    }
+    #filter svg {
+      width: 16px;
+      height: 16px;
+    }
+    #list {
+      overflow: auto;
+      padding: 0 12px 8px;
+      scrollbar-width: thin;
+    }
+    .entry {
+      width: 100%;
+      text-align: left;
+      padding: 14px 12px;
+      gap: 14px;
+      border-radius: 12px;
+      justify-content: flex-start;
+      min-height: 74px;
+    }
+    .entry + .entry {
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+    }
+    .entry:hover {
+      border-radius: 12px;
+    }
+    .copy {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .copy b {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .copy small {
+      display: block;
+      line-height: 1.55;
+    }
+    .swatch {
+      width: 5px;
+      height: 36px;
+      background: var(--tone, var(--outline));
+      border-radius: 4px;
+      flex: none;
+    }
+    .state {
+      color: var(--primary);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+      max-width: 34%;
+    }
+    .state svg {
+      height: 17px;
+      width: 17px;
+    }
+    .warning {
+      color: var(--alert);
+    }
+    .entry .muted {
+      font-size: 12px;
+    }
+    #panel {
+      overflow: auto;
+      padding: 0 20px 24px;
+      scrollbar-width: thin;
+    }
+    .panelbar {
+      height: 60px;
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      margin-left: -8px;
+    }
+    .panelbar h2 {
+      font-size: 17px;
+    }
+    #content {
+      overflow-wrap: anywhere;
+    }
+    #content > p {
+      line-height: 1.7;
+      margin: 12px 0;
+    }
+    #content > button {
+      margin-top: 16px;
+      width: 100%;
+    }
+    #content h2 {
+      font-size: 23px;
+      margin: 12px 0 4px;
+    }
+    #content h3 {
+      margin: 24px 0 12px;
+    }
+    .option {
+      background: var(--fill);
+      border-radius: 8px;
+      margin: 3px 0;
+      padding: 16px;
+    }
+    .option:first-child {
+      border-radius: 16px 16px 8px 8px;
+    }
+    .option:last-child {
+      border-radius: 8px 8px 16px 16px;
+    }
+    .option:only-child {
+      border-radius: 16px;
+    }
+    .option.current {
+      background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+      outline: 1px solid var(--primary);
+      outline-offset: -1px;
+    }
+    .option .row {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .option p {
+      margin: 8px 0;
+      color: var(--second);
+      font-size: 13px;
+    }
+    .option button {
+      margin-top: 12px;
+      width: 100%;
+      min-height: 36px;
+    }
+    .option b {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    #content label {
+      display: block;
+      margin: 16px 0;
+    }
+    #content input:not([type="checkbox"]) {
+      width: 100%;
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      margin-top: 6px;
+      padding: 12px;
+    }
+    #content input[type="checkbox"] {
+      float: left;
+      margin: 2px 12px 0 0;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+    #note:not(:empty) {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      max-width: calc(100% - 48px);
+      z-index: 9;
+      padding: 14px 20px;
+      background: var(--ink);
+      color: var(--surface);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    @media (max-width: 1150px) {
+      main {
+        padding: 0 12px 12px;
+      }
+      .layout {
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) 336px;
+      }
+      .entry {
+        gap: 10px;
+        padding: 12px 8px;
+      }
+      .stats .muted {
+        font-size: 11px;
+      }
+      .slot small {
+        font-size: 11px;
+      }
+      header {
+        gap: 10px;
+      }
+      #major {
+        font-size: 12px;
+        padding-left: 10px;
+      }
+    }
+    @media (max-height: 750px) {
+      header {
+        min-height: 56px;
+      }
+      .bar {
+        min-height: 52px;
+      }
+      .stats {
+        min-height: 44px;
+      }
+      .slot {
+        gap: 1px;
+      }
+    }
+    @media (max-width: 880px) {
+      main {
+        height: auto;
+        padding: 0 8px 12px;
+      }
+      header {
+        min-height: 60px;
+        gap: 6px;
+      }
+      .brand {
+        gap: 6px;
+      }
+      .brand svg {
+        width: 24px;
+        height: 24px;
+      }
+      h1 {
+        font-size: 17px;
+      }
+      #major {
+        display: none;
+      }
+      .actions {
+        gap: 0;
+      }
+      .actions button {
+        padding: 0 10px;
+        font-size: 13px;
+      }
+      .layout {
+        display: flex;
+        flex-direction: column;
+      }
+      section {
+        padding: 0 6px;
+      }
+      .bar {
+        min-height: 54px;
+        padding: 0 4px;
+      }
+      #title {
+        font-size: 15px;
+      }
+      #week {
+        font-size: 13px;
+      }
+      .switch button {
+        width: 30px;
+      }
+      #grid {
+        height: clamp(580px, 76dvh, 800px);
+        gap: 2px;
+        grid-template-columns: 36px repeat(7, minmax(0, 1fr));
+      }
+      .slot {
+        font-size: 12px;
+        padding: 1px;
+        gap: 2px;
+      }
+      .slot svg {
+        display: none;
+      }
+      .slot small {
+        font-size: 10px;
+      }
+      .axis:nth-child(-n + 8) {
+        font-size: 12px;
+      }
+      .clock {
+        font-size: 10px;
+      }
+      .stats {
+        min-height: 46px;
+        gap: 6px;
+      }
+      #stats {
+        font-size: 12px;
+      }
+      .stats .muted {
+        display: none;
+      }
+      aside {
+        min-height: 440px;
+        max-height: 90dvh;
+      }
+      #panel {
+        flex: 1;
+      }
+    }
+    @media (max-width: 540px) {
+      .actions .label {
+        display: none;
+      }
+      .actions .icon {
+        width: 34px;
+      }
+      .slot b {
+        -webkit-line-clamp: 3;
+      }
+      .slot small:last-child {
+        display: none;
+      }
+      #grid {
+        grid-template-columns: 31px repeat(7, minmax(0, 1fr));
+      }
+      .slot {
+        font-size: 11px;
+      }
+      .clock {
+        font-size: 9px;
+      }
+      .axis:nth-child(-n + 8) {
+        font-size: 11px;
+      }
+    }
+    @media print {
+      body,
+      main,
+      .layout,
+      section {
+        display: block;
+        height: auto;
+      }
+      header,
+      aside,
+      #note,
+      .switch button,
+      .stats .muted {
+        display: none;
+      }
+      #grid {
+        height: 88vh;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="row brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="18" rx="4" />
+          <path d="M7 2v4m10-4v4M2 10h20M7 14h3m4 0h3M7 18h3" />
+        </svg>
+        <h1>选课规划</h1>
+      </div>
+      <div class="muted" id="major"></div>
+      <div class="actions">
+        <button id="undo" class="icon" aria-label="撤销" title="撤销">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2" />
+          </svg>
+        </button>
+        <button id="prefs" title="排课偏好" aria-label="排课偏好">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9" />
+            <circle cx="9" cy="6" r="2" />
+            <circle cx="16" cy="12" r="2" />
+            <circle cx="10" cy="18" r="2" /></svg
+          ><span class="label">排课偏好</span>
+        </button>
+        <button id="save" class="primary">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+            /></svg
+          >保存副本
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <section aria-label="学期课表">
+        <div class="bar row">
+          <h2 id="title"></h2>
+          <div class="row switch">
+            <button class="icon" id="prev" aria-label="上一周">
+              <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg></button
+            ><select id="week" aria-label="教学周"></select
+            ><button class="icon" id="next" aria-label="下一周">
+              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="scroll"><div id="grid"></div></div>
+        <div class="stats">
+          <span id="stats"></span
+          ><meter id="credits" aria-label="学分进度"></meter
+          ><span class="muted">点击空格保留时段</span
+          ><button id="auto" class="tonal">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h13l-3-3m3 3-3 3M20 17H7l3-3m-3 3 3 3" /></svg
+            >智能重排
+          </button>
+        </div>
+      </section>
+      <aside aria-label="课程选择与详情">
+        <div id="catalog">
+          <nav id="tabs"></nav>
+          <label class="search"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              id="search"
+              type="search"
+              placeholder="搜索课程、教师、课程号或院系"
+              aria-label="搜索"
+          /></label>
+          <div id="filter"></div>
+          <div id="list"></div>
+        </div>
+        <div id="panel" hidden>
+          <div class="panelbar row">
+            <button id="close" class="icon" aria-label="返回课程列表">
+              <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+            </button>
+            <h2 id="heading"></h2>
+          </div>
+          <div id="content"></div>
+        </div>
+      </aside>
+    </div>
+    <div id="note" role="status"></div>
+  </main>
+  <script id="payload" type="application/json">
+    /*DATA*/
+  </script>
+  <script>
+    /*ENGINE*/
+    const $ = (id) => document.getElementById(id);
+    const { data, p, initial } = JSON.parse($("payload").textContent);
+    let chosen = initial.map((id) => data.classes[id]),
+      tab = 0,
+      limit = 40;
+    const historyStack = [],
+      days = "一二三四五六日",
+      classes = data.classes.filter((c) => !c.fixed);
+    let filter = 0,
+      focusCourse = null,
+      timer;
+    const periods = [
+      [480, 525],
+      [530, 575],
+      [590, 635],
+      [640, 685],
+      [690, 735],
+      [845, 890],
+      [895, 940],
+      [945, 990],
+      [1000, 1045],
+      [1050, 1095],
+      [1110, 1155],
+      [1160, 1205],
+      [1210, 1255],
+    ];
+    const clock = (m) =>
+      String(Math.floor(m / 60)).padStart(2, "0") +
+      ":" +
+      String(m % 60).padStart(2, "0");
+    const tone = (c) =>
+      "var(--c" +
+      (data.items.findIndex((i) => same(i, c)) < 0
+        ? c.id % 10
+        : data.items.findIndex((i) => same(i, c)) % 10) +
+      ")";
+    function icon(name) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS(svg.namespaceURI, "path");
+      path.setAttribute(
+        "d",
+        {
+          check: "M4 12l5 5L20 6",
+          lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+          right: "m9 5 7 7-7 7",
+        }[name],
+      );
+      svg.append(path);
+      return svg;
+    }
+    function notify(msg) {
+      clearTimeout(timer);
+      $("note").textContent = msg;
+      timer = setTimeout(() => ($("note").textContent = ""), 2600);
+    }
+
+    const make = (tag, text = "", cls = "") => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      el.className = cls;
+      return el;
+    };
+    function button(text, fn, cls = "") {
+      const el = make("button", text, cls);
+      el.onclick = fn;
+      return el;
+    }
+    function change(fn, msg = "已调整 · 请保存副本以保留更改") {
+      historyStack.push([chosen, structuredClone(p)]);
+      fn();
+      render();
+      notify(msg);
+    }
+    function showPanel(title, ...els) {
+      $("heading").textContent = title;
+      $("content").replaceChildren(...els);
+      $("catalog").hidden = true;
+      $("panel").hidden = false;
+      $("panel").scrollTop = 0;
+      $("close").focus({ preventScroll: true });
+      if (matchMedia("(max-width:880px)").matches)
+        $("panel").scrollIntoView({ block: "start" });
+    }
+    function closePanel() {
+      $("panel").hidden = true;
+      $("catalog").hidden = false;
+      focusCourse = null;
+      grid();
+    }
+    $("close").onclick = closePanel;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("panel").hidden) closePanel();
+    });
+    $("prev").onclick = () => {
+      $("week").selectedIndex--;
+      grid();
+    };
+    $("next").onclick = () => {
+      $("week").selectedIndex++;
+      grid();
+    };
+
+    $("title").textContent = data.label;
+    $("major").textContent = data.major;
+    $("week").add(new Option("全部周次", "0"));
+    const last = data.classes.reduce(
+      (n, c) => Math.max(n, ...c.slots.map((s) => s.weeks.at(-1) || 0)),
+      18,
+    );
+    for (let i = 1; i <= last; i++)
+      $("week").add(new Option("第 " + i + " 周", i));
+    $("week").onchange = () => grid();
+    function range(ws) {
+      if (ws.length > 2 && ws.every((x, i) => x === ws[0] + 2 * i))
+        return ws[0] + "–" + ws.at(-1) + (ws[0] % 2 ? " 单周" : " 双周");
+      const result = [];
+      for (let i = 0; i < ws.length; i++) {
+        const first = ws[i];
+        while (ws[i + 1] === ws[i] + 1) i++;
+        result.push(first === ws[i] ? first : first + "–" + ws[i]);
+      }
+      return result.join(",") + "周";
+    }
+    const time = (s) =>
+      "周" + days[s.day - 1] + " " + s.start + "–" + s.end + "节";
+    function grid(preview = null) {
+      const w = +$("week").value,
+        g = $("grid");
+      $("prev").disabled = w === 0;
+      $("next").disabled = w === last;
+      g.replaceChildren(
+        make("div", "时间", "axis"),
+        ...[...days].map((d) => make("div", "周" + d, "axis")),
+      );
+      for (let i = 1; i <= 13; i++) {
+        const axis = make("div", clock(periods[i - 1][0]), "axis clock");
+        axis.append(make("span"), clock(periods[i - 1][1]));
+        axis.title = "第 " + i + " 节";
+        g.append(axis);
+        for (let day = 1; day <= 7; day++) {
+          const b = { day, start: i, end: i, ...(w ? { weeks: [w] } : {}) };
+          const idx = p.block.findIndex((x) => hits(b, x));
+          const el = button(
+            "",
+            () =>
+              change(() => {
+                if (idx >= 0) p.block.splice(idx, 1);
+                else p.block.push(b);
+              }),
+            idx >= 0 ? "cell busy" : "cell",
+          );
+          el.title =
+            idx >= 0
+              ? "取消保留 " +
+                time(p.block[idx]) +
+                " " +
+                (p.block[idx].weeks ? range(p.block[idx].weeks) : "每周")
+              : "保留 " + time(b);
+          el.setAttribute("aria-label", el.title);
+          el.style.gridArea = i + 1 + " / " + (day + 1);
+          g.append(el);
+        }
+      }
+      const visible = preview
+        ? [...chosen.filter((x) => !same(preview, x)), preview]
+        : chosen;
+      const shown = visible.flatMap((c) =>
+        c.slots.filter((s) => !w || s.weeks.includes(w)).map((s) => ({ c, s })),
+      );
+      for (const pair of shown) {
+        const { c, s } = pair;
+        const peers = shown.filter(
+          (x) => x.s.day === s.day && x.s.start <= s.end && s.start <= x.s.end,
+        );
+        const el = button("", () => detail(c), "slot");
+        el.append(make("b", c.name));
+        if (c.fixed) el.append(icon("lock"));
+        if (c === preview) el.classList.add("preview");
+        if (s.room) el.append(make("small", s.room));
+        if (c.teacher) el.append(make("small", c.teacher));
+        if (focusCourse && same(c, focusCourse)) el.classList.add("focus");
+        if (s.start === s.end) el.classList.add("single");
+        if (peers.length > 1) el.classList.add("slim");
+
+        el.title = [c.name, c.teacher, s.room, time(s), range(s.weeks)].join(
+          " ",
+        );
+        el.style.gridArea =
+          s.start + 1 + " / " + (s.day + 1) + " / " + (s.end + 2);
+        el.style.setProperty("--tone", tone(c));
+        el.style.width = 100 / peers.length + "%";
+        el.style.marginLeft = (100 * peers.indexOf(pair)) / peers.length + "%";
+        g.append(el);
+      }
+    }
+    function detail(c) {
+      const item = data.items.find((i) => same(i, c));
+      const current = chosen.find((i) => same(i, c));
+      const rest = chosen.filter((x) => x !== current || x.fixed);
+      const options = data.classes.filter(
+        (x) =>
+          !x.fixed &&
+          same(x, c) &&
+          !(current?.fixed && x.section === current.section),
+      );
+      const head = c.slots && !c.fixed ? c : current;
+      const ordered = [...new Set([head, current, ...options].filter(Boolean))];
+      const els = [
+        make("h2", c.name),
+        make(
+          "p",
+          [
+            item?.type,
+            (c.credit ?? item?.credit ?? "待核") + " 学分",
+            c.code || item?.code,
+            item?.done ? "已通过" : null,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          "muted",
+        ),
+      ];
+      if (item?.semesters.length)
+        els.push(
+          make(
+            "p",
+            "建议修读学期　" +
+              item.semesters.map((n) => "第 " + n + " 学期").join("、"),
+          ),
+        );
+      if (item?.notes) els.push(make("p", item.notes, "muted"));
+      if (item?.review) els.push(make("p", "培养方案中此项需核对", "warning"));
+      const group = make("div");
+      els.push(make("h3", "教学班（" + ordered.length + "）"), group);
+      if (!ordered.length)
+        group.append(
+          make("p", "未找到匹配班次，请在全校课程中核对课程号。", "muted"),
+        );
+      for (const x of ordered) {
+        const selected = chosen.includes(x),
+          why = reason(x, rest, p);
+        const card = make("div", "", "option" + (selected ? " current" : ""));
+        const line = make("div", "", "row");
+        line.append(
+          make("b", x.teacher || "教师待定"),
+          make(
+            "span",
+            x.fixed
+              ? "教务已排 · 锁定"
+              : selected
+                ? "已安排"
+                : x.credit + " 学分",
+            selected ? "state" : "muted",
+          ),
+        );
+        card.append(
+          line,
+          make("p", [x.section, x.department].filter(Boolean).join(" · ")),
+        );
+        for (const s of x.slots)
+          card.append(
+            make(
+              "p",
+              [time(s), range(s.weeks), s.room].filter(Boolean).join("　"),
+            ),
+          );
+        if (!x.fixed) {
+          if (selected)
+            card.append(
+              button(
+                "移出课表",
+                () => {
+                  change(() => (chosen = rest));
+                  closePanel();
+                },
+                "warning",
+              ),
+            );
+          else if (why) card.append(make("div", why, "warning"));
+          else
+            card.append(
+              button(
+                current ? "替换当前教学班" : "加入课表",
+                () => {
+                  change(() => (chosen = [...rest, x]));
+                  closePanel();
+                },
+                "primary",
+              ),
+            );
+        }
+        if (!selected && !why) {
+          const preview = () => grid(x);
+          const restore = () => grid();
+          card.onmouseenter = preview;
+          card.onmouseleave = restore;
+          card.onfocusin = preview;
+          card.onfocusout = restore;
+        }
+        group.append(card);
+      }
+      focusCourse = c;
+      grid();
+      showPanel("课程详情", ...els);
+    }
+    function list() {
+      $("tabs").replaceChildren(
+        ...["本学期", "培养方案", "全校", "已通过"].map((name, i) => {
+          const el = button(
+            name,
+            () => {
+              tab = i;
+              filter = 0;
+              limit = 40;
+              $("search").value = "";
+              list();
+              $("list").scrollTop = 0;
+            },
+            i === tab ? "on" : "",
+          );
+          el.setAttribute("aria-pressed", i === tab);
+          return el;
+        }),
+      );
+      const q = norm($("search").value);
+      const pool = [
+        data.items.filter((i) => i.due),
+        data.items,
+        classes,
+        data.passed,
+      ][tab];
+      const status = (c) => chosen.find((x) => same(x, c));
+      const rows = pool.filter((c) => {
+        if (filter === 1 && !status(c)) return false;
+        if (filter === 2 && (status(c) || c.done)) return false;
+        if (!q) return true;
+        if (
+          [c.name, c.teacher, c.code, c.department, c.section].some((v) =>
+            norm(v).includes(q),
+          )
+        )
+          return true;
+        return (
+          tab < 2 &&
+          classes.some(
+            (x) =>
+              same(c, x) &&
+              [x.teacher, x.department, x.section].some((v) =>
+                norm(v).includes(q),
+              ),
+          )
+        );
+      });
+      $("filter").replaceChildren();
+      if (tab !== 3)
+        for (const [i, name] of ["全部", "已安排", "未安排"].entries()) {
+          const el = button(
+            name + (filter === i ? " " + rows.length : ""),
+            () => {
+              filter = i;
+              limit = 40;
+              list();
+              $("list").scrollTop = 0;
+            },
+            filter === i ? "on" : "",
+          );
+          if (filter === i) el.prepend(icon("check"));
+          $("filter").append(el);
+        }
+      const box = $("list");
+      box.replaceChildren();
+      for (const c of rows.slice(0, limit)) {
+        const inPlan = status(c);
+        const selected =
+          tab === 2
+            ? chosen.includes(c) ||
+              (inPlan?.fixed && inPlan.section === c.section)
+              ? inPlan
+              : null
+            : inPlan;
+        const row = button("", () => detail(c), "entry");
+        const mark = make("span", "", "swatch");
+        if (selected) mark.style.setProperty("--tone", tone(selected));
+        const copy = make("span", "", "copy");
+        copy.append(make("b", c.name));
+        const info = [
+          c.type,
+          (c.credit ?? "待核") + " 学分",
+          tab === 1 && c.semesters.length
+            ? "第 " + c.semesters.join("/") + " 学期"
+            : null,
+          tab === 2 ? c.teacher : inPlan?.teacher,
+        ];
+        copy.append(make("small", info.filter(Boolean).join(" · ")));
+        if (tab === 2) copy.append(make("small", c.slots.map(time).join("、")));
+        let why =
+          tab === 2 && !selected
+            ? reason(
+                c,
+                chosen.filter((x) => x.fixed || !same(x, c)),
+                p,
+              )
+            : "";
+        const state = make("span", "", "state");
+        if (tab === 3 || c.done) {
+          state.append(icon("check"), "已通过");
+        } else if (selected) {
+          state.append(
+            icon(selected.fixed ? "lock" : "check"),
+            selected.fixed ? "已锁定" : "已安排",
+          );
+        } else if (why) {
+          state.textContent = why;
+          state.classList.add("warning");
+        } else if (c.review) {
+          state.textContent = "待核对";
+          state.classList.add("warning");
+        } else {
+          state.append(
+            inPlan ? "可换班" : c.required ? "待安排" : "选课",
+            icon("right"),
+          );
+        }
+        row.append(mark, copy, state);
+        box.append(row);
+      }
+      if (!rows.length)
+        box.append(make("p", "暂无匹配项，请调整搜索或筛选条件。", "muted"));
+      if (rows.length > limit)
+        box.append(
+          button("显示更多", () => {
+            limit += 40;
+            list();
+          }),
+        );
+    }
+
+    $("search").oninput = () => {
+      limit = 40;
+      list();
+    };
+    function render() {
+      $("stats").textContent =
+        chosen.length +
+        " 门 · " +
+        credits(chosen) +
+        " / " +
+        p.max +
+        " 学分" +
+        (chosen.some((c) => c.credit == null) ? "（另有学分待核）" : "");
+      $("credits").max = p.max;
+      $("credits").value = credits(chosen);
+      $("undo").disabled = !historyStack.length;
+      grid();
+      list();
+    }
+    $("undo").onclick = () => {
+      const [rows, old] = historyStack.pop();
+      chosen = rows;
+      Object.assign(p, old);
+      render();
+      closePanel();
+      notify("已撤销");
+    };
+    function replan() {
+      chosen = plan(data, p);
+    }
+    $("auto").onclick = () => {
+      closePanel();
+      change(replan, "已重新排课，可撤销恢复先前的安排。");
+    };
+    $("prefs").onclick = () => {
+      focusCourse = null;
+      grid();
+      const fields = {};
+      function field(k, label, type) {
+        const el = make("label", label + " "),
+          input = make("input");
+        input.type = type;
+        if (type === "checkbox") input.checked = p[k];
+        else input.value = Array.isArray(p[k]) ? p[k].join("，") : p[k];
+        el.append(input);
+        fields[k] = input;
+        return el;
+      }
+      const blocks = make("div");
+      const keep = structuredClone(p.block);
+      for (const b of [...keep]) {
+        const chip = button(
+          "× " + time(b) + " " + (b.weeks ? range(b.weeks) : "每周"),
+          () => {
+            keep.splice(keep.indexOf(b), 1);
+            chip.remove();
+          },
+        );
+        blocks.append(chip);
+      }
+      showPanel(
+        "排课偏好",
+        field("max", "学分上限", "number"),
+        field("want", "想修课程名或课程号，用逗号分隔", "text"),
+        field("exclude", "排除课程", "text"),
+        field("teachers", "偏好教师", "text"),
+        field("early", "尽量避开第 1–2 节", "checkbox"),
+        field("late", "尽量避开第 11–13 节", "checkbox"),
+        field("weekend", "尽量空出周末", "checkbox"),
+        blocks,
+        make("p", "重排仅保留教务课程，手动选课请加入想修列表。", "muted"),
+        button(
+          "应用并重排",
+          () => {
+            if (!(Number(fields.max.value) > 0)) return fields.max.focus();
+            change(() => {
+              p.max = Number(fields.max.value);
+              p.block = keep;
+              for (const k of ["want", "exclude", "teachers"])
+                p[k] = fields[k].value
+                  .split(/[,，]/)
+                  .map((s) => s.trim())
+                  .filter(Boolean);
+              for (const k of ["early", "late", "weekend"])
+                p[k] = fields[k].checked;
+              replan();
+            });
+            closePanel();
+          },
+          "primary",
+        ),
+      );
+    };
+    $("save").onclick = () => {
+      const copy = document.documentElement.cloneNode(true);
+      copy.querySelector("#panel").hidden = true;
+      copy.querySelector("#catalog").hidden = false;
+      copy.querySelector("#payload").textContent = JSON.stringify({
+        data,
+        p,
+        initial: chosen.map((c) => c.id),
+      }).replaceAll("<", "\\u003c");
+      for (const id of ["grid", "list", "week", "tabs", "content", "note"])
+        copy.querySelector("#" + id).replaceChildren();
+      const url = URL.createObjectURL(
+        new Blob(["<!doctype html>" + copy.outerHTML], { type: "text/html" }),
+      );
+      const link = make("a");
+      link.href = url;
+      link.download = "珞珈选课.html";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    };
+    render();
+  </script>
+</html>
